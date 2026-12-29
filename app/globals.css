@@ -1,0 +1,170 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+  The Orange Archive palette
+  cream   #F2E4CC  (paper / room)
+  paper   #FAF2E3  (lighter card stock)
+  ink     #2A1A10  (type, CRT glass)
+  orange  #E8692C  (brand)
+  amber   #F4B43C  (phosphor / highlights)
+*/
+:root {
+  --background: #f2e4cc;
+  --foreground: #2a1a10;
+  --card: #faf2e3;
+  --card-foreground: #2a1a10;
+  --popover: #faf2e3;
+  --popover-foreground: #2a1a10;
+  --primary: #e8692c;
+  --primary-foreground: #2a1a10;
+  --secondary: #faf2e3;
+  --secondary-foreground: #2a1a10;
+  --muted: color-mix(in oklab, #2a1a10 8%, #f2e4cc);
+  --muted-foreground: color-mix(in oklab, #2a1a10 72%, #f2e4cc);
+  --accent: #f4b43c;
+  --accent-foreground: #2a1a10;
+  --destructive: #b3361b;
+  --border: color-mix(in oklab, #2a1a10 22%, #f2e4cc);
+  --input: color-mix(in oklab, #2a1a10 22%, #f2e4cc);
+  --ring: #e8692c;
+  --ink: #2a1a10;
+  --ink-foreground: #f2e4cc;
+  --radius: 0.875rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-bricolage), 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* CRT glass: scanlines + soft phosphor glow */
+.crt {
+  position: relative;
+  background: var(--ink);
+  color: var(--accent);
+  text-shadow: 0 0 6px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.crt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    color-mix(in oklab, var(--ink) 55%, transparent) 3px
+  );
+  border-radius: inherit;
+}
+
+.paper-grain {
+  background-image: radial-gradient(color-mix(in oklab, var(--ink) 7%, transparent) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  opacity: 0;
+}
+.reveal.is-visible {
+  animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.scroll-dot {
+  animation: scroll-dot 1.8s ease-in-out infinite;
+}
+
+dialog::backdrop {
+  background: color-mix(in oklab, var(--ink) 70%, transparent);
+  backdrop-filter: blur(3px);
+}
